@@ -10,7 +10,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -qo "$(ls *\(1\).zip 2>/dev/null || ls *.zip)"
+        with:
+          fetch-depth: 0
+      - run: |
+          Z="$(git log -1 --diff-filter=AM --name-only --pretty=format: -- '*.zip' | grep zip | head -1)"
+          echo "Using: $Z"
+          unzip -qo "$Z"
       - uses: actions/setup-node@v4
         with:
           node-version: 20
